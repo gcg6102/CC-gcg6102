@@ -21,6 +21,9 @@ https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.pi
 https://scarlettentertainment.com/acts/fashion-body-mapping#videos
 https://scarlettentertainment.com/acts/fashion-body-mapping
 
+This is the poem I made:
+
+
 
 
 

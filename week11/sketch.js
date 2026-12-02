@@ -9,6 +9,74 @@ function preload() {
 
 let scrapedData;
 let poem = "";
+let hammerX = 0;
+
+// p5.js v2 async setup pattern
+async function setup() {
+  createCanvas(windowWidth, windowHeight); // Taller canvas to fit both poem & emojis
+
+  // Wait for JSON data to load
+  scrapedData = await loadJSON("data.json");
+
+  generatePoem();
+}
+
+function draw() {
+  background("cyan");
+
+  // 1. Draw your WebMD poem at the top
+  fill("magenta");
+  textSize(15);
+  textLeading(22);
+  textAlign(LEFT, TOP);
+  text(poem, 30, 30, 540, 280);
+
+  // 2. Draw stationary computer emoji underneath the poem
+  textSize(64);
+  textAlign(CENTER, CENTER);
+  text("💻", width / 2, height - 70);
+
+  // 3. Draw moving hammer emoji floating above the computer
+  textSize(40);
+  text("🔨", hammerX, height - 110);
+
+  // 4. Animate the hammer across the screen width
+  hammerX += 3;
+  if (hammerX > width + 30) {
+    hammerX = -30; // Loop back to the left edge
+  }
+}
+//creates hammer emoji that moves across the screen in a loop
+
+function generatePoem() {
+  let pageInfo = scrapedData;
+  let siteTag = pageInfo.metadata?.openGraph?.find(
+    (item) => item.property === "og:site_name"
+  );
+  let place = siteTag ? siteTag.content : "canonicalUrl";
+
+  let fiveLetterWords = pageInfo.text ? pageInfo.text.match(/\b[a-zA-Z]{5}\b/g) : ["light"];
+  let randomFive = fiveLetterWords ? random(fiveLetterWords).toLowerCase() : "cloud";
+
+  poem =
+    `I cannot believe we are in the same ${place}.\n` +
+    `I wish you showed consistency and relief,\n` +
+    `but you are only a reflection of mine...\n` +
+    `I hope whenever I look up ${randomFive} that you don't sell my data...\n` +
+    `If you do, it's okay, just don't forget to prevent this trigger before I shower\n` +
+    `and avoid tyramine before I eat food...\n` +
+    `I ache for you with dizziness\n\n` +
+    `— Geanna`;
+}
+
+function mousePressed() {
+  // Click canvas to regenerate poem variations
+  generatePoem();
+}
+
+/*
+let scrapedData;
+let poem = "";
 
 //using async instead to load the data and sync with the sketch
 async function setup() {
@@ -30,14 +98,16 @@ async function setup() {
 
   // 3. Extract 5-letter words dynamically from scraped text
   let fiveLetterWords = pageInfo.text ? pageInfo.text.match(/\b[a-zA-Z]{5}\b/g) : ["light"];
-  let randomFive = fiveLetterWords ? random(fiveLetterWords).toLowerCase() : "cloud";
+  let randomFive = fiveLetterWords ? random(fiveLetterWords).toLowerCase() : "cloud"; //this picks a random word
 
   // 4. Sample phrase variables that plug in like MASH
+  
   let descriptorNoun = "relief";
   let beforeShower = "prevent this trigger";
   let beforeFood = "avoid tyramine";
   let emotion = "ache for";
   let nessWord = "dizziness";
+  
 
   // 5. Construct Geanna's poem
   poem =
@@ -55,6 +125,7 @@ async function setup() {
   textLeading(24);
   text(poem, 30, 40, 540, 280); //arranegs the poem on the screen
 }
+*/
 
 /*
 sample use of my poem
