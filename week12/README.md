@@ -27,6 +27,8 @@ I then lost my ability to edit the teachable machine again, so I redid it. I pla
 <img width="4284" height="5712" alt="IMG_6011" src="https://github.com/user-attachments/assets/7f200128-fe9b-4453-8afa-42adf02f605e" />
 <img width="3024" height="4032" alt="IMG_6012" src="https://github.com/user-attachments/assets/19eea08a-534d-4a21-a356-c0ed60eadf2d" />
 
+Outfit machine:
+https://teachablemachine.withgoogle.com/models/MA_caYZgB/
 
 
 
