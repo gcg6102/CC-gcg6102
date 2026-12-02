@@ -1,5 +1,81 @@
 
-// Variable for the Image Classifier
+// Paste your Teachable Machine shareable URL here!
+let imageModelURL = 'https://teachablemachine.withgoogle.com/models/YOUR_MODEL_URL/';
+
+let classifier;
+let video;
+let label = "Model loading...";
+
+// Sound variables
+let domoSound;
+let teddySound;
+
+// In p5.js v2, we declare setup as async!
+async function setup() {
+  createCanvas(640, 480);
+
+  // Load the Teachable Machine classifier model
+  classifier = await ml5.imageClassifier(imageModelURL);
+
+  // Load audio files in parallel with Promise.all
+  [domoSound, teddySound] = await Promise.all([
+    loadSound('domo.mp3'),
+    loadSound('teddy.mp3')
+  ]);
+
+  // Set up webcam video feed and flip horizontally
+  video = createCapture(VIDEO, { flipped: true });
+  video.size(640, 480);
+  video.hide();
+
+  // Start continuous video classification
+  classifier.classifyStart(video, gotResult);
+}
+
+function draw() {
+  background(0);
+  
+  // Draw current live camera frame
+  image(video, 0, 0, width, height);
+
+  // Trigger sound based on classification label!
+  if (label.toLowerCase().includes("domo")) {
+    if (!domoSound.isPlaying()) {
+      teddySound.stop();
+      domoSound.play();
+    }
+  } else if (label.toLowerCase().includes("teddy")) {
+    if (!teddySound.isPlaying()) {
+      domoSound.stop();
+      teddySound.play();
+    }
+  }
+
+  // Dark overlay banner for text contrast
+  noStroke();
+  fill(0, 180);
+  rect(0, height - 50, width, 50);
+
+  // Display top prediction label
+  fill(255);
+  textSize(22);
+  textAlign(CENTER, CENTER);
+  text(label, width / 2, height - 25);
+}
+
+// Callback function triggered when classification finishes
+function gotResult(results) {
+  if (results && results.length > 0) {
+    label = results.label;
+  }
+}
+//with help of llm to load sound when each pop up on the screen
+
+
+
+
+
+/* Variable for the Image Classifier
 let classifier;
 // Teachable Machine shareable URL (or local model path)
 let imageModelURL = 'https://teachablemachine.withgoogle.com/models/MA_caYZgB/';
@@ -47,7 +123,7 @@ function gotResult(results) {
     label = results.label;
   }
 }
-
+*/
 
 
 /*
