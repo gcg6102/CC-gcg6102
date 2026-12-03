@@ -15,3 +15,5 @@ For the hats, I tried firm hats and floppy crochet hats.
 I used fewer than 20 online images for each class, and I already think it’s helping.
 
 I then lost my ability to edit the teachable machine again, so I redid it. I plan to check for jeans and a skirt and add different songs to each description as it relates to disney chaannel, bcecause this week I heard unfortunately that in shows they will play a song associated with the perceived ethnicity of someone, but I though about it but for classification of garments.
+
+If your computer is running lo on space, it might not work very well
