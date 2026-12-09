@@ -22,17 +22,17 @@ let questions = [
   {
     prompt: "Q1: What is a cute outfit?",
     options: [
-      { text: "Black shirt & grey pants (-30 pts)", score: -30 },
-      { text: "Stripes & plaid mix (+20 pts)", score: 20 },
-      { text: "Full dinosaur costume (+30 pts)", score: 30 }
+      { text: "Black shirt & grey pants", score: -30 },
+      { text: "Stripes & plaid mix", score: 20 },
+      { text: "Full dinosaur costume", score: 30 }
     ]
   },
   {
     prompt: "Q2: Pick your dream hat:",
     options: [
-      { text: "Plain black beanie (-20 pts)", score: -20 },
-      { text: "Neon bucket hat (+20 pts)", score: 20 },
-      { text: "Giant fruit basket hat (+30 pts)", score: 30 }
+      { text: "Plain black beanie", score: -20 },
+      { text: "A Conscious rapper hat", score: 20 },
+      { text: "Giant fruit basket hat", score: 30 }
     ]
   },
   {
