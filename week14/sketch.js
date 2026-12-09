@@ -8,3 +8,4 @@
 
 //particle array 3d particle sinto an array to simulate smoke, fire, fluids, natural phenomenon used the flocking patterns fo birds in the jurassic park movie
 //changing the velocity, vector for the mouse, normalizing it, scaling it, acceleration
+//flow field is the way things move inside of a space
