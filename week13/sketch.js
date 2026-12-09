@@ -1,3 +1,4 @@
+
 let handPose;
 let video;
 let hands = [];
@@ -116,7 +117,6 @@ function startQuiz() {
 
   fill("cyan");
   text("DRESS WEIRDER Quiz", 10, 25);
-  stroke(0);
 
   if (state === 'QUIZ') {
     fill(0, 255, 150);
@@ -138,26 +138,20 @@ function drawQuiz() {
   let q = questions[currentQuestion];
 
   push();
-  // Dark translucent backdrop so questions & options are always readable over video
-  noStroke();
-  fill(0, 165);
-  rect(25, 95, 750, 240, 12);
-
   fill(255);
   textAlign(LEFT, TOP);
   textSize(22);
-  stroke(0);
   text(q.prompt, 40, 110);
 
   textSize(17);
   fill(255, 255, 0);
-  text("Option 1 (Gesture 1): " + q.options[0].text, 40, 170, 720);
+  text("Option 1 (Gesture 1): " + q.options.text, 40, 170, 720);
 
   fill(0, 255, 255);
-  text("Option 2 (Gesture 2): " + q.options[1].text, 40, 230, 720);
+  text("Option 2 (Gesture 2): " + q.options.text, 40, 230, 720);
 
   fill(255, 0, 255);
-  text("Option 3 (Gesture 3): " + q.options[2].text, 40, 290, 720);
+  text("Option 3 (Gesture 3): " + q.options.text, 40, 290, 720);
   pop();
 
   push();
@@ -200,8 +194,8 @@ function drawMosaicChallengeScreen() {
 
 // Draw keypoint circles & stamp dropped mosaic image using dynamic brushSize
 function drawHandKeypoints(enableMosaic) {
-  if (hands.length > 0 && hands[0]) {
-    let hand = hands[0];
+  if (hands.length > 0 && hands) {
+    let hand = hands;
 
     // Index finger joints
     let finger1X = hand.index_finger_tip ? hand.index_finger_tip.x : 0;
@@ -279,8 +273,8 @@ function drawHandKeypoints(enableMosaic) {
 function checkHandGestures() {
   if (millis() - lastGestureTime < 1200) return;
 
-  if (hands.length > 0 && hands[0]) {
-    let hand = hands[0];
+  if (hands.length > 0 && hands) {
+    let hand = hands;
 
     let middleFingerX = hand.middle_finger_tip ? hand.middle_finger_tip.x : 0;
     let middleFingerY = hand.middle_finger_tip ? hand.middle_finger_tip.y : 0;
@@ -383,6 +377,7 @@ function keyPressed() {
     }
   }
 }
+
 
 
 /*
