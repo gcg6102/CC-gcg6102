@@ -9,3 +9,7 @@
 //particle array 3d particle sinto an array to simulate smoke, fire, fluids, natural phenomenon used the flocking patterns fo birds in the jurassic park movie
 //changing the velocity, vector for the mouse, normalizing it, scaling it, acceleration
 //flow field is the way things move inside of a space
+//WEBGL graphic language 
+//specularMtarial light on the book it's white and kidna shiny
+//vs ambient material is textured light anf color of thign sitself going to reflect a certain light off a circle
+//tranlating hwo something looks in 3D space

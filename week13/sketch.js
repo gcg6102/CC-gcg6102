@@ -377,7 +377,7 @@ function keyPressed() {
     }
   }
 }
-
+//if previous is false and current is true then show the mosaic and don't move out to the next gesture
 
 
 /*
